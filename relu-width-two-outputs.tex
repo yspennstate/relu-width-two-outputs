@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+\title{Uniform approximation with two outputs needs width $n+2$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $w_{\min}(n,m)$ be the smallest width for which deep ReLU networks approximate every continuous map from
+$\R^n$ to $\R^m$ uniformly on compact sets. Hanin and Sellke proved $n+1\le w_{\min}(n,m)\le n+m$, and Chu and
+Weinkove proved $w_{\min}(n,m)=n+m$ for $1\le m\le n$ whenever $\mathbb{RP}^{n-1}$ immerses in $\R^n$, which
+holds for $n\in\{2,3,4,7,8\}$. We show that $w_{\min}(n,2)=n+2$ for every $n\ge1$. The lower bound holds for every
+continuous monotone activation and comes with an explicit polynomial map and an explicit error: every network of
+width at most $n+1$ is at uniform distance at least $1/(4096\,n^6)$ from it on the ball of radius two. The proof is
+a Borsuk--Ulam argument in which a tangent vector field on the sphere and a radial displacement take the place of
+the immersion used by Chu and Weinkove.
+\end{abstract}
+
+\section{Introduction}
+
+A feedforward network with activation $\sigma:\R\to\R$ is a map
+\[
+  F=A^{(L)}\circ\sigma\circ A^{(L-1)}\circ\cdots\circ\sigma\circ A^{(1)}:\R^n\to\R^m,
+\]
+where $A^{(\ell)}:\R^{d_{\ell-1}}\to\R^{d_\ell}$ are affine maps, $d_0=n$, $d_L=m$, and $\sigma$ acts on each
+coordinate. Its width is $\max\{d_1,\dots,d_{L-1}\}$, the largest hidden dimension. For an activation $\sigma$,
+let $w_{\min}(n,m)$ be the least $w$ such that for every continuous $f:\R^n\to\R^m$, every compact
+$K\subset\R^n$ and every $\eta>0$ there is a network of width at most $w$ with $\sup_K\norm{F-f}<\eta$. Unless
+we say otherwise, $\sigma$ is the ReLU function $\rho(s)=\max\{s,0\}$.
+
+Hanin and Sellke \cite[Theorem~1]{HS} proved $n+1\le w_{\min}(n,m)\le n+m$ for ReLU, which settles the case
+$m=1$. For two outputs and one input, Park, Yun, Lee and Shin \cite[Theorem~2]{PYLS} showed that $w_{\min}(1,2)=3$;
+Kim, Min and Park \cite{KMP} and Rochau, Chan and Gottschalk \cite{RCG} extended the lower bound to
+$w_{\min}(n,m)\ge\max\{n,m\}+1$ when $m\le 2n$; and Hwang \cite{H} proved $w_{\min}(2,2)=4$. Chu and Weinkove
+\cite[Theorem~1.1]{CW} showed that if the real projective space $\mathbb{RP}^{n-1}$ admits an immersion in $\R^n$,
+then every continuous monotone activation needs width at least $n+\min\{n,m\}$; for ReLU this gives
+$w_{\min}(n,m)=n+m$ for $n\in\{2,3,4,7,8\}$ and $1\le m\le n$ \cite[Corollary~1.1]{CW}. For $n=5$ and $n=6$ and
+for $n\ge9$ the best bounds for two outputs were $n+1\le w_{\min}(n,2)\le n+2$.
+
+We close this gap.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$, let $A=\operatorname{diag}(1,2,\dots,n)$, let $\ell(x)=x_1+\dots+x_n$, let $K$ be the closed ball of
+radius $2$ about the origin in $\R^n$, and let
+\[
+  f(x)=\bigl(\norm{x}^2,\ x^{\top}Ax+(\norm{x}^2-1)\,\ell(x)\bigr)\qquad(x\in\R^n).
+\]
+Let $\sigma$ be continuous and monotone. Every network $F:\R^n\to\R^2$ with activation $\sigma$ and width at most
+$n+1$ satisfies
+\[
+  \sup_{x\in K}\norm{F(x)-f(x)}\ \ge\ \frac{1}{4096\,n^6}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:relu}
+For ReLU networks, $w_{\min}(n,2)=n+2$ for every $n\ge1$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} gives $w_{\min}(n,2)\ge n+2$. For the upper bound, a compact set lies in an affine image of
+the cube $[0,1]^n$; the theorem of Hanin and Sellke \cite[Theorem~1]{HS} applied to the target composed with that
+affine map gives networks of width $n+2$, and the affine map is absorbed into the first layer.
+\end{proof}
+
+In words: a network whose hidden layers have at most $n+1$ neurons cannot follow both coordinates of $f$ at once on
+the ball. Such a network is close to a projection of an injective map into $\R^{n+1}$, and the two coordinates of
+$f$ fold the ball in a way that forces two points to collide under any such map.
+
+The cases $n=1$, $n=2$ and $n\in\{3,4,7,8\}$ of Corollary~\ref{cor:relu} are the results of Park et al., of Hwang
+and of Chu and Weinkove quoted above; the cases $n\in\{5,6\}$ and $n\ge9$ are new. The upper bound extends to leaky
+ReLU activations \cite[Section~1]{CW}, so the corollary holds for them as well.
+
+The strategy is that of Chu and Weinkove. A network of width $N\ge\max\{n,m\}$ is a uniform limit of maps
+$\pi\circ G$ with $G:\R^n\to\R^N$ injective and $\pi$ the projection to the first $m$ coordinates
+(Lemma~\ref{lem:inj}, a form of \cite[Lemma~5.1]{CW}; compare Johnson \cite{J}). With $N=n+1$ and $m=2$ the map
+$G$ has $n-1$ coordinates besides the two that approximate $f$, so it suffices to show that no continuous map
+$(g,h):K\to\R^2\times\R^{n-1}$ with $g$ close to $f$ is injective (Lemma~\ref{lem:collision}). We find two distinct
+points with the same image by applying the Borsuk--Ulam theorem to the differences $G(P)-G(Q)$ over a family of
+pairs $P,Q$ parametrised by $S^{n-1}\times[-\delta,\delta]^2$. For this, the two differences of $f$ must have
+prescribed signs on the boundary of the parameter square. Chu and Weinkove use instead a persistence theorem for
+zeros of odd maps under odd homotopies \cite[Theorem~2.1]{CW}, and the immersion of $\mathbb{RP}^{n-1}$ is what keeps
+the difference map of their target away from zero on the boundary of their parameter space. Here the first output
+controls one direction of the square by itself, and for the second direction it suffices to have one odd tangent vector field $W$ on the sphere and one odd function $\ell$ that do not
+vanish at the same point. The field $W$ moves the pair tangentially, the function $\ell$ moves it radially, and the
+cubic term of $f_2$ converts the radial motion into a first-order change of the difference.
+
+\section{Injective approximation}
+
+\begin{lemma}\label{lem:inj}
+Let $\sigma$ be continuous and monotone, let $N\ge\max\{n,m\}$, and let $F:\R^n\to\R^m$ be a network with
+activation $\sigma$ and width at most $N$. For every compact $K\subset\R^n$ and every $\eta>0$ there is a continuous
+injective map $G:\R^n\to\R^N$ with $\sup_K\norm{\pi\circ G-F}<\eta$, where
+$\pi(y_1,\dots,y_N)=(y_1,\dots,y_m)$.
+\end{lemma}
+
+\begin{proof}
+The argument is that of \cite[Lemma~5.1]{CW}; we give it because continuity of $G$ is all we need, which shortens
+it. Write $F=A^{(L)}\circ\sigma\circ\cdots\circ\sigma\circ A^{(1)}$ with $A^{(\ell)}(z)=M_\ell z+b_\ell$, and note
+that $d_\ell\le N$ for $0\le\ell\le L$, since $d_0=n$ and $d_L=m$. Choose $\kappa\in\{1,-1\}$ with $\kappa\sigma$
+non-decreasing. For $t\ge0$ let $\sigma_t(s)=\sigma(s)+\kappa ts$, applied to each coordinate of $\R^N$; for $t>0$
+it is continuous and injective. Let
+\[
+  A^{(\ell)}_t(y)=\bigl(A^{(\ell)}(y_1,\dots,y_{d_{\ell-1}}),0,\dots,0\bigr)+ty\qquad(y\in\R^N),
+\]
+an affine map of $\R^N$ whose linear part is $\widetilde M_\ell+tI$, where $\widetilde M_\ell$ is $M_\ell$ padded
+with zeros. Since $\det(\widetilde M_\ell+tI)$ is a monic polynomial in $t$, there is a finite set $E$ such that every
+$A^{(\ell)}_t$ is bijective for $t\notin E$. Put $J(x)=(x,0,\dots,0)\in\R^N$ and
+\[
+  G_t=A^{(L)}_t\circ\sigma_t\circ A^{(L-1)}_t\circ\cdots\circ\sigma_t\circ A^{(1)}_t\circ J .
+\]
+For $t>0$ outside $E$ every factor is continuous and injective, hence so is $G_t$. At $t=0$ each $A^{(\ell)}_0$ reads
+only the first $d_{\ell-1}$ coordinates, so the values of $\sigma$ on the padding coordinates are discarded and
+$G_0(x)=(F(x),0,\dots,0)$. As $(t,x)\mapsto G_t(x)$ is continuous, $\sup_K\norm{G_t-G_0}<\eta$ for small $t>0$; take
+such a $t$ outside $E$ and $G=G_t$. Then $\sup_K\norm{\pi\circ G-F}\le\sup_K\norm{G_t-G_0}<\eta$.
+\end{proof}
+
+\section{The collision lemma}
+
+Throughout, $n\ge1$ and $f$, $A$, $\ell$, $K$ are as in Theorem~\ref{thm:main}. For a unit vector $v\in S^{n-1}$ put
+\[
+  q(v)=v^{\top}Av,\qquad W(v)=Av-q(v)v,\qquad C(v)=\norm{W(v)}^2+\ell(v)^2 .
+\]
+Then $q$ and $C$ are even in $v$, $W$ and $\ell$ are odd, and $v\cdot W(v)=0$.
+
+\begin{lemma}\label{lem:bounds}
+For every $v\in S^{n-1}$ we have $1\le q(v)\le n$, $\norm{W(v)}\le(n-1)/2$, $|\ell(v)|\le\sqrt n$ and
+$C(v)\ge1/(8n)$.
+\end{lemma}
+
+\begin{proof}
+The bound on $q$ is clear. The vector $W$ is the orthogonal projection of $(A-\tfrac{n+1}2I)v$ to $v^{\perp}$, and
+$A-\tfrac{n+1}{2}I$ has operator norm $(n-1)/2$. The bound on $\ell$ is the Cauchy--Schwarz inequality. For $C$, put
+$p_i=v_i^2$, so that $\sum_ip_i=1$ and $q=\sum_iip_i$. Then
+\[
+  \norm{W}^2=\sum_ip_i(i-q)^2=\frac12\sum_{i,j}p_ip_j(i-j)^2\ \ge\ \frac12\sum_{i\ne j}p_ip_j
+  =\frac{1-\sum_ip_i^2}{2}\ \ge\ \frac{1-p_*}{2},
+\]
+where $p_*=\max_ip_i$. If $\norm{W}^2\ge1/(8n)$ we are done. Otherwise $1-p_*<1/(4n)$. Let $p_k=p_*$. By the
+Cauchy--Schwarz inequality on the other $n-1$ coordinates,
+\[
+  |\ell(v)|\ \ge\ |v_k|-\sum_{j\ne k}|v_j|\ \ge\ \sqrt{p_*}-\sqrt{(n-1)(1-p_*)}
+  \ >\ \sqrt{1-\tfrac1{4n}}-\sqrt{\tfrac{n-1}{4n}}\ \ge\ \tfrac{\sqrt3}{2}-\tfrac12 ,
+\]
+so $\ell(v)^2>0.13>1/(8n)$.
+\end{proof}
+
+Fix
+\[
+  \delta=\frac1{32\,n^4},\qquad \varepsilon=\frac{\delta}{64\,n^2}=\frac1{2048\,n^6},\qquad D=[-\delta,\delta]^2,
+\]
+with coordinates $(s,t)$ on $D$. For $(v,s,t)\in S^{n-1}\times D$ define
+\[
+  w=sv+tW(v),\qquad r=t\,\ell(v),\qquad a=1+r,\qquad P=w+av,\qquad Q=w-av .
+\]
+The map $(v,s,t)\mapsto(-v,-s,-t)$ fixes $w$, $r$ and $a$ and exchanges $P$ and $Q$. For a map $b$ on $K$ write
+$\Delta b=b(P)-b(Q)$.
+
+\begin{lemma}\label{lem:diff}
+On $S^{n-1}\times D$ the points $P,Q$ lie in $K$ and are distinct, and
+\begin{equation}\label{eq:diff}
+  \Delta f_1=4as,\qquad \Delta f_2-q\,\Delta f_1=4a\bigl(tC+E\bigr),\qquad
+  E=\tfrac12\bigl(\norm{w}^2+r^2\bigr)\ell(v)+s\,\ell(w).
+\end{equation}
+Moreover $\tfrac{31}{32}\le a\le\tfrac{33}{32}$ and $|E|\le2n^{5/2}\delta^2=\delta/(16\,n^{3/2})$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:bounds}, $\norm{w}\le\delta+\delta(n-1)/2\le n\delta$ and $|r|\le\sqrt n\,\delta\le n\delta\le1/32$,
+which gives the bounds on $a$; then $\norm{P},\norm{Q}\le\norm w+a<2$, and $P-Q=2av\ne0$.
+
+Since $v\cdot w=s$, we get $\norm{P}^2-\norm{Q}^2=4a\,v\cdot w=4as$. For the quadratic part of $f_2$,
+\[
+  P^{\top}AP-Q^{\top}AQ=4a\,v^{\top}Aw=4a\bigl(s\,q+t\,(Av)\cdot W\bigr)=4a\bigl(sq+t\norm W^2\bigr),
+\]
+because $(Av)\cdot W=(W+qv)\cdot W=\norm W^2$. For the cubic part, put $M=\norm w^2+a^2-1$. Then
+$\norm P^2-1=M+2as$, $\norm Q^2-1=M-2as$, $\ell(P)=\ell(w)+a\ell(v)$ and $\ell(Q)=\ell(w)-a\ell(v)$, so
+\[
+  (M+2as)\bigl(\ell(w)+a\ell(v)\bigr)-(M-2as)\bigl(\ell(w)-a\ell(v)\bigr)=2aM\ell(v)+4as\,\ell(w).
+\]
+Since $M=2r+\norm w^2+r^2$ and $r\ell(v)=t\ell(v)^2$, adding up gives
+$\Delta f_2=4aqs+4a\bigl(t\norm W^2+t\ell(v)^2+E\bigr)$, which is \eqref{eq:diff}.
+
+Finally $|\ell(w)|\le\sqrt n\norm w\le n^{3/2}\delta$ and $\norm w^2+r^2\le2n^2\delta^2$, so
+$|E|\le n^{5/2}\delta^2+n^{3/2}\delta^2\le2n^{5/2}\delta^2$, and $2n^{5/2}\delta=1/(16\,n^{3/2})$.
+\end{proof}
+
+\begin{lemma}\label{lem:collision}
+Let $g:K\to\R^2$ and $h:K\to\R^{n-1}$ be continuous with $\sup_K\norm{g-f}<\varepsilon$. Then $(g,h):K\to\R^{n+1}$
+is not injective.
+\end{lemma}
+
+\begin{proof}
+First we compare signs on the boundary of $D$. On a face $|s|=\delta$, $\Delta f_1=4as$ has the sign of $s$ and
+absolute value at least $2\delta$. On a face $|t|=\delta$, Lemmas~\ref{lem:bounds} and~\ref{lem:diff} give
+\[
+  |t|\,C-|E|\ \ge\ \frac{\delta}{8n}-2n^{5/2}\delta^2\ =\ \frac{\delta}{8n}-\frac{\delta}{16\,n^{3/2}}
+  \ \ge\ \frac{\delta}{16n},
+\]
+so $\Delta f_2-q\Delta f_1=4a(tC+E)$ has the sign of $t$ and absolute value at least
+$4a\delta/(16n)>\delta/(8n)$. Replacing
+$f$ by $g$ changes $\Delta f_1$ by less than $2\varepsilon<2\delta$, and changes $\Delta f_2-q\Delta f_1$ by less than
+$2\sqrt{1+q^2}\,\varepsilon\le4n\varepsilon=\delta/(16n)$. So on the faces $|s|=\delta$ the quantity $\Delta g_1$ has
+the strict sign of $s$, and on the faces $|t|=\delta$ the quantity $\Delta g_2-q\Delta g_1$ has the strict sign of
+$t$.
+
+Define on $S^{n-1}\times D$ the continuous map
+\[
+  H(v,s,t)=\bigl(\Delta g_1,\ \Delta g_2-q\,\Delta g_1,\ \Delta h\bigr)\in\R^{2}\times\R^{n-1},
+\]
+and let $\Lambda(s,t)=(s,t,0)\in\R^{n+1}$. Both are odd under $(v,s,t)\mapsto(-v,-s,-t)$. By the previous paragraph,
+for $(v,s,t)\in S^{n-1}\times\partial D$ and $\lambda\in[0,1]$ the vector $\lambda H(v,s,t)+(1-\lambda)\Lambda(s,t)$ is
+nonzero: its first coordinate has the strict sign of $s$ when $|s|=\delta$, and its second coordinate has the strict
+sign of $t$ when $|t|=\delta$.
+
+Let $B^n$ be the closed unit ball. The boundary of the convex body $B^n\times D\subset\R^{n+2}$ is
+$\Sigma=(S^{n-1}\times D)\cup(B^n\times\partial D)$. Define $\Psi:\Sigma\to\R^{n+1}$ by $\Psi=H$ on $S^{n-1}\times D$
+and
+\[
+  \Psi(v,s,t)=\norm v\,H\Bigl(\frac v{\norm v},s,t\Bigr)+\bigl(1-\norm v\bigr)\Lambda(s,t)\quad(v\ne0),\qquad
+  \Psi(0,s,t)=\Lambda(s,t)
+\]
+on $B^n\times\partial D$. The two definitions agree where $\norm v=1$, $\Psi$ is continuous at $v=0$ because $H$ is
+bounded, and $\Psi$ is odd. By the previous paragraph $\Psi$ has no zero on $B^n\times\partial D$. Since $B^n\times D$ is
+a convex body symmetric about the origin, radial projection is an odd homeomorphism from $\Sigma$ to the sphere
+$S^{n+1}$, so the Borsuk--Ulam theorem \cite[Theorem~2.1.1]{M} gives a zero of $\Psi$. It lies in $S^{n-1}\times D$,
+where it is a zero of $H$: there $\Delta g_1=0$, hence $\Delta g_2=0$, and $\Delta h=0$. Thus $(g,h)(P)=(g,h)(Q)$ for
+the distinct points $P,Q\in K$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Suppose a network $F$ of width at most $n+1$ satisfies $\sup_K\norm{F-f}<\varepsilon/2$. Its layer dimensions,
+including $d_0=n$ and $d_L=2$, are at most $N=n+1$, so Lemma~\ref{lem:inj} gives a continuous injective
+$G:\R^n\to\R^{n+1}$ with $\sup_K\norm{\pi\circ G-F}<\varepsilon/2$. Write $G=(g,h)$ with $g=\pi\circ G$. Then
+$\sup_K\norm{g-f}<\varepsilon$, and Lemma~\ref{lem:collision} says that $G$ is not injective on $K$, a contradiction.
+Hence $\sup_K\norm{F-f}\ge\varepsilon/2=1/(4096\,n^6)$.\qed
+
+\begin{remark}
+The constants are not optimised. For $n=5$ the same argument with $\delta=1/2000$ and $\varepsilon=\delta/600$, using
+$C\ge1/25$, $\norm W\le2$, $|\ell(v)|<3$ and $|E|\le36\delta^2$, gives the bound $1/2{,}400{,}000$ in place of
+$1/(4096\cdot5^6)=1/64{,}000{,}000$.
+\end{remark}
+
+\begin{remark}
+For $n=1$ the field $W$ vanishes and $\ell(\pm1)=\pm1$, so only the radial displacement is used; the argument then
+gives another proof of the lower bound $w_{\min}(1,2)\ge3$ of Park et al. In general the only property of $W$ and $\ell$
+that is used is that the odd map $v\mapsto(W(v),\ell(v))$ has no zero on $S^{n-1}$, together with the identity
+\eqref{eq:diff}, which ties them to the polynomial $f$.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Is $w_{\min}(5,3)=8$? More generally, is $w_{\min}(n,m)=n+m$ for $3\le m\le n$ when $\mathbb{RP}^{n-1}$ does
+not immerse in $\R^n$? For $m$ outputs the argument needs $m-1$ directions in the parameter cube on whose faces
+suitable combinations of the differences of $f_2,\dots,f_m$ have fixed signs. A single tangent field together with the
+radial displacement supplies one such direction; we do not know a polynomial $f$ for which two or more directions can
+be controlled at every point of the sphere without an immersion.
+\item Is there a pair with $3\le m\le n$ and $w_{\min}(n,m)<n+m$? Chu and Weinkove do not expect the formula
+$w_{\min}(n,m)=n+m$ to hold for all $1\le m\le n$ \cite[Section~1]{CW}; by Corollary~\ref{cor:relu} a counterexample
+needs $m\ge3$. For $m>2n\ge4$ the formula fails, since Hwang's upper bound $\max\{2n+1,m\}+1$ for ReLU \cite{H} is then
+$m+1<n+m$. A counterexample with $m\le n$ would need an upper-bound construction; the lower-bound argument here says
+nothing about which narrow networks exist.
+\item What is the true size of the gap? The bound $1/(4096\,n^6)$ comes from taking $\delta$ of order $n^{-4}$ so that
+the error term $E$ is dominated on the faces. Is there, for some fixed modulus of continuity, a family of targets for
+which the distance to networks of width $n+1$ stays bounded below independently of $n$?
+\item Does width $n+1$ suffice for two outputs with some continuous activation that is not monotone? Monotonicity
+is used only in Lemma~\ref{lem:inj}, where $\sigma+\kappa ts$ must be injective so that the network is close to an
+injective map; without it a narrow network can fold the ball, and the collision argument has nothing to act on.
+\item Which continuous maps $\R^n\to\R^2$ can be approximated on the ball with width $n+1$? Lemma~\ref{lem:collision}
+excludes every target for which some odd family of pairs gives the boundary signs used above; it gives no information
+about targets with no such family, because the Borsuk--Ulam theorem only produces collisions and never produces an
+injective map. A characterisation would need a construction of width-$(n+1)$ networks for the remaining targets.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{check\_width.py} (Python with SymPy and NumPy), distributed with the source files,
+verifies the identity \eqref{eq:diff} symbolically for $2\le n\le9$; for the same $n$ and $\delta=1/(32n^4)$ it checks in floating point, on sampled unit vectors, the bound $C\ge1/(8n)$, the bound on $|E|$ and the boundary
+margins of Lemma~\ref{lem:collision}, and it runs a control in which $\ell$ is replaced by $0$, where the bound and the signs
+must fail. The source files and the compiled paper are at
+\url{https://github.com/yspennstate/relu-width-two-outputs}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits programme (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{CW}
+B.~Chu and B.~Weinkove, The minimal width of neural networks and immersions of real projective space,
+arXiv:2610.20229v2 (2026).
+
+\bibitem{HS}
+B.~Hanin and M.~Sellke, Approximating continuous functions by ReLU nets of minimal width, arXiv:1710.11278v2 (2018).
+
+\bibitem{H}
+G.~Hwang, Minimum width for deep, narrow MLP: a diffeomorphism approach, Advances in Neural Information Processing
+Systems 38 (2025), 162057--162082 (arXiv:2308.15873).
+
+\bibitem{J}
+J.~Johnson, Deep, skinny neural networks are not universal approximators, arXiv:1810.00393 (2018).
+
+\bibitem{KMP}
+N.~Kim, C.~Min and S.~Park, Minimum width for universal approximation using ReLU networks on compact domain,
+International Conference on Learning Representations (ICLR), 2024 (arXiv:2309.10402).
+
+\bibitem{M}
+J.~Matou\v{s}ek, Using the Borsuk--Ulam Theorem, Universitext, Springer, Berlin, 2003.
+
+\bibitem{PYLS}
+S.~Park, C.~Yun, J.~Lee and J.~Shin, Minimum width for universal approximation, International Conference on
+Learning Representations (ICLR), 2021 (arXiv:2006.08859).
+
+\bibitem{RCG}
+D.~Rochau, R.~Chan and H.~Gottschalk, New advances in universal approximation with neural networks of minimal width,
+arXiv:2411.08735v3 (2025).
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem
+was taken from the project's list of open problems. The case $n=5$ of Theorem~\ref{thm:main}, with the polynomial
+map $f$, the parameter family and the constant $1/2{,}400{,}000$, was produced by an OpenAI Codex session (GPT-6.2). A
+second Codex session that had not seen the first audited that proof. Claude Opus 5.5 (Anthropic) checked it again,
+observed that the argument does not depend on the dimension, and wrote the proof for every $n$, the explicit
+constants, the self-contained proof of Lemma~\ref{lem:inj}, the open problems, the present text and the script
+\texttt{check\_width.py}; a further Claude session read the paper independently. No proof assistant was used. The
+reduction to injective maps and the idea of forcing a collision by an equivariant zero argument come from Chu and
+Weinkove, and the earlier bounds are due to the authors cited in the introduction. The human author directed and authorized the final release of
+this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
+scholarly responsibility.
+
+\end{document}
