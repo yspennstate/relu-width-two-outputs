@@ -93,10 +93,13 @@ ReLU activations \cite[Section~1]{CW}, so the corollary holds for them as well. 
 $\max\{n,m\}+\Delta(n,m)$, where $\Delta$ is defined through the approximation of continuous maps by
 diffeomorphisms after an embedding; they prove $n+1\le w_{\min}(n,m)\le n+m$ for leaky ReLU
 \cite[Corollary~5.1]{LDJC} and leave the values of $\Delta$ open. For two outputs the corollary gives
-$\Delta(n,2)=2$ for every $n\ge2$. Yang, Zhou and Zhou \cite{YZZ} prove $w_{\min}(n,m)\le n+m$ also for the exponential linear
+$\Delta(n,2)=2$ for every $n\ge2$; for $n=2$ this is Hwang's $w_{\min}(2,2)=4$ \cite{H}, \cite[Table~2]{LDJC}, and for
+$n\in\{3,4,7,8\}$ it follows from the lower bound of Chu and Weinkove \cite[Theorem~1.1]{CW}. Yang, Zhou and Zhou \cite{YZZ} prove $w_{\min}(n,m)\le n+m$ also for the exponential linear
 unit (ELU), its continuously differentiable and scaled forms (CELU, SELU) and softplus, which are continuous and
 increasing, so with Theorem~\ref{thm:main} the
-equality $w_{\min}(n,2)=n+2$ holds for each of them and every $n\ge1$.
+equality $w_{\min}(n,2)=n+2$ holds for each of them and every $n\ge1$. For $n=1$ and leaky ReLU, ELU and SELU it is
+\cite[Theorem~18]{YZZ}, the case $m=1$ of $w_{\min}(m,2m)=2m+1$, and for $n\in\{2,3,4,7,8\}$ it follows from
+\cite[Theorem~1.1]{CW}.
 
 The strategy is that of Chu and Weinkove. A network of width $N\ge\max\{n,m\}$ is a uniform limit of maps
 $\pi\circ G$ with $G:\R^n\to\R^N$ injective and $\pi$ the projection to the first $m$ coordinates
