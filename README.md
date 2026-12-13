@@ -16,6 +16,8 @@ monotone activation and is quantitative: every network of width at most n+1 stay
 on the ball of radius 2. The cases n = 1, n = 2 and n in {3, 4, 7, 8} were known (Park, Yun, Lee and Shin;
 Hwang; Chu and Weinkove); the cases n = 5, 6 and n >= 9 are new.
 
+DOI: [10.5281/zenodo.25087615](https://doi.org/10.5281/zenodo.25087615) (all versions; this version [10.5281/zenodo.25157400](https://doi.org/10.5281/zenodo.25157400))
+
 ## Files
 
 - `relu-width-two-outputs.tex`, `relu-width-two-outputs.pdf`: the paper.
