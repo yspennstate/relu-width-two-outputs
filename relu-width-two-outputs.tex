@@ -88,7 +88,15 @@ $f$ fold the ball in a way that forces two points to collide under any such map.
 
 The cases $n=1$, $n=2$ and $n\in\{3,4,7,8\}$ of Corollary~\ref{cor:relu} are the results of Park et al., of Hwang
 and of Chu and Weinkove quoted above; the cases $n\in\{5,6\}$ and $n\ge9$ are new. The upper bound extends to leaky
-ReLU activations \cite[Section~1]{CW}, so the corollary holds for them as well.
+ReLU activations \cite[Section~1]{CW}, so the corollary holds for them as well. Li, Duan, Ji and Cai
+\cite[Theorem~2.2]{LDJC} write the minimum width of leaky-ReLU networks for uniform approximation as
+$\max\{n,m\}+\Delta(n,m)$, where $\Delta$ is defined through the approximation of continuous maps by
+diffeomorphisms after an embedding; they prove $n+1\le w_{\min}(n,m)\le n+m$ for leaky ReLU
+\cite[Corollary~5.1]{LDJC} and leave the values of $\Delta$ open. For two outputs the corollary gives
+$\Delta(n,2)=2$ for every $n\ge2$. Yang, Zhou and Zhou \cite{YZZ} prove $w_{\min}(n,m)\le n+m$ also for the exponential linear
+unit (ELU), its continuously differentiable and scaled forms (CELU, SELU) and softplus, which are continuous and
+increasing, so with Theorem~\ref{thm:main} the
+equality $w_{\min}(n,2)=n+2$ holds for each of them and every $n\ge1$.
 
 The strategy is that of Chu and Weinkove. A network of width $N\ge\max\{n,m\}$ is a uniform limit of maps
 $\pi\circ G$ with $G:\R^n\to\R^N$ injective and $\pi$ the projection to the first $m$ coordinates
@@ -337,6 +345,11 @@ J.~Johnson, Deep, skinny neural networks are not universal approximators, arXiv:
 N.~Kim, C.~Min and S.~Park, Minimum width for universal approximation using ReLU networks on compact domain,
 International Conference on Learning Representations (ICLR), 2024 (arXiv:2309.10402).
 
+\bibitem{LDJC}
+L.~Li, Y.~Duan, G.~Ji and Y.~Cai, Minimum width of leaky-ReLU neural networks for uniform universal approximation,
+International Conference on Machine Learning (ICML), 2023; revised version with errata, arXiv:2305.18460v3 (2024),
+whose Theorem~2.2 and Corollary~5.1 are cited here.
+
 \bibitem{M}
 J.~Matou\v{s}ek, Using the Borsuk--Ulam Theorem, Universitext, Springer, Berlin, 2003.
 
@@ -347,6 +360,10 @@ Learning Representations (ICLR), 2021 (arXiv:2006.08859).
 \bibitem{RCG}
 D.~Rochau, R.~Chan and H.~Gottschalk, New advances in universal approximation with neural networks of minimal width,
 arXiv:2411.08735v3 (2025).
+
+\bibitem{YZZ}
+X.-S.~Yang, Q.~Zhou and X.~Zhou, Minimum width of deep narrow networks for universal approximation,
+arXiv:2511.06837v2 (2025).
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
@@ -371,7 +388,8 @@ This paper is part of a research project on AI systems working on open problems 
 project, its goals and its list of problems, and directed the work of the agents. The reduction to injective maps and
 the idea of forcing a collision by an equivariant zero argument are due to Chu and Weinkove \cite{CW}; the earlier
 bounds are due to Hanin and Sellke \cite{HS}, Park, Yun, Lee and Shin \cite{PYLS}, Kim, Min and Park \cite{KMP},
-Rochau, Chan and Gottschalk \cite{RCG}, Hwang \cite{H} and P\'al \cite{P}. Results known before this work are those
+Rochau, Chan and Gottschalk \cite{RCG}, Hwang \cite{H}, P\'al \cite{P}, Li, Duan, Ji and Cai \cite{LDJC}, and Yang, Zhou and Zhou \cite{YZZ}. Results
+known before this work are those
 cited; Theorem~\ref{thm:main} for $n\in\{5,6\}$ and $n\ge9$ is new.
 
 More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
