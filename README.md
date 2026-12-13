@@ -4,7 +4,7 @@
 
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25087615 (all versions; current version https://doi.org/10.5281/zenodo.25169145)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25087615 (all versions; current version https://doi.org/10.5281/zenodo.25169344)
 
 For every n >= 1, deep ReLU networks of width n+1 cannot approximate every continuous map from R^n to R^2
 uniformly on compact sets, so the minimal width is exactly n+2. The lower bound holds for every continuous
