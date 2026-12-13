@@ -50,8 +50,12 @@ Kim, Min and Park \cite{KMP} and Rochau, Chan and Gottschalk \cite{RCG} extended
 $w_{\min}(n,m)\ge\max\{n,m\}+1$ when $m\le 2n$; and Hwang \cite{H} proved $w_{\min}(2,2)=4$. Chu and Weinkove
 \cite[Theorem~1.1]{CW} showed that if the real projective space $\mathbb{RP}^{n-1}$ admits an immersion in $\R^n$,
 then every continuous monotone activation needs width at least $n+\min\{n,m\}$; for ReLU this gives
-$w_{\min}(n,m)=n+m$ for $n\in\{2,3,4,7,8\}$ and $1\le m\le n$ \cite[Corollary~1.1]{CW}. For $n=5$ and $n=6$ and
-for $n\ge9$ the best bounds for two outputs were $n+1\le w_{\min}(n,2)\le n+2$.
+$w_{\min}(n,m)=n+m$ for $n\in\{2,3,4,7,8\}$ and $1\le m\le n$ \cite[Corollary~1.1]{CW}. P\'al \cite{P} extended
+the method of Chu and Weinkove to immersions of $\mathbb{RP}^q$ in $\R^n$ of any codimension whose normal bundle pulls
+back to a trivial bundle on the sphere \cite[Theorem~1.5]{P}; for a class of networks that includes ReLU networks this
+gives $w_{\min}(n,m)\ge\min\{n,m\}+\lceil n/2\rceil$ for all $n$ and $m$ \cite[Corollaries~1.15 and~4.6]{P}. For two
+outputs these bounds do not exceed $n+1$ unless $n\in\{2,3,4,7,8\}$, so for $n=5$ and $n=6$ and for $n\ge9$ the best
+bounds for two outputs were $n+1\le w_{\min}(n,2)\le n+2$.
 
 We close this gap.
 
@@ -311,6 +315,10 @@ Cloud through its education credits programme (credit 530550103).
 
 \begin{thebibliography}{99}
 
+\bibitem{P}
+A.~P\'al, Improved bounds on the minimal width of universal neural networks via the mod-two double-point
+obstruction, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24295262}.
+
 \bibitem{CW}
 B.~Chu and B.~Weinkove, The minimal width of neural networks and immersions of real projective space,
 arXiv:2610.20229v2 (2026).
@@ -359,16 +367,21 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem
-was taken from the project's list of open problems. The case $n=5$ of Theorem~\ref{thm:main}, with the polynomial
-map $f$, the parameter family and the constant $1/2{,}400{,}000$, was produced by an OpenAI Codex session (GPT-6.2). A
-second Codex session that had not seen the first audited that proof. Claude Opus 5.5 (Anthropic) checked it again,
-observed that the argument does not depend on the dimension, and wrote the proof for every $n$, the explicit
-constants, the self-contained proof of Lemma~\ref{lem:inj}, the open problems, the present text and the script
-\texttt{check\_width.py}; a further Claude session read the paper independently. No proof assistant was used. The
-reduction to injective maps and the idea of forcing a collision by an equivariant zero argument come from Chu and
-Weinkove, and the earlier bounds are due to the authors cited in the introduction. The human author directed and authorized the final release of
-this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
-scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. The reduction to injective maps and
+the idea of forcing a collision by an equivariant zero argument are due to Chu and Weinkove \cite{CW}; the earlier
+bounds are due to Hanin and Sellke \cite{HS}, Park, Yun, Lee and Shin \cite{PYLS}, Kim, Min and Park \cite{KMP},
+Rochau, Chan and Gottschalk \cite{RCG}, Hwang \cite{H} and P\'al \cite{P}. Results known before this work are those
+cited; Theorem~\ref{thm:main} for $n\in\{5,6\}$ and $n\ge9$ is new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex
+agent produced the case $n=5$ of Theorem~\ref{thm:main}, with the polynomial map $f$, the parameter family and the
+constant $1/2{,}400{,}000$, and a second Codex agent that had not seen the first audited that proof. A Claude Opus 5.5
+agent checked it again, observed that the argument does not depend on the dimension, and wrote the proof for every
+$n$, the explicit constants, the self-contained proof of Lemma~\ref{lem:inj}, the open problems, the present text and
+the script \texttt{check\_width.py}; a further Claude agent read the paper independently. No proof assistant was used.
+The author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any
+remaining error, and assumes full scholarly responsibility.
 
 \end{document}
