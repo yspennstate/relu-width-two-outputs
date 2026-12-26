@@ -18,7 +18,7 @@ Hwang; Chu and Weinkove); the cases n = 5, 6 and n >= 9 are new.
 
 ## Files
 
-- `relu-width-two-outputs.tex`, `relu-width-two-outputs.pdf`: the paper.
+- `relu-width-two-outputs.tex`, [`relu-width-two-outputs.pdf`](relu-width-two-outputs.pdf): the paper.
 - `check_width.py`: checks the difference identity (1) symbolically for n = 2..9, and, at the paper's
   delta = 1/(32 n^4), the bound C >= 1/(8n), the bound on |E| and the boundary margins of Lemma 6 in floating
   point; a control with the linear term removed must fail. Run with `python check_width.py` (needs sympy and
